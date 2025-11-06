@@ -1,0 +1,21 @@
+mysql:
+  image: mysql:8.0
+  storage: 5Gi
+  rootPassword: root
+  database: travel_db
+
+backend:
+  image: 2300039017/travel-backend:latest
+  port: 8081         # ✅ Must be 'port', not 'containerPort'
+  replicas: 2
+  nodePort: 30083
+
+frontend:
+  image: 2300039017/travel-frontend:latest
+  port: 8082
+  replicas: 2
+  nodePort: 30082
+
+ingress:
+  enabled: true
+  host: travel.local
